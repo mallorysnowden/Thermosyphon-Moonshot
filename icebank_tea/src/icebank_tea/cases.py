@@ -80,6 +80,10 @@ class Case:
     gas_usd_mwh: float = 23.0           # $ per MWh of gas (HHV)
     boiler_eff: float = 0.82
     heat_note: str = ""
+    # Land under the ice pit, $/ha (purchase price). Charged every year at the discount rate (the land keeps its
+    # value, so the cost is the capital tied up in it). The BAU chiller yard is small and is not charged.
+    land_usd_ha: float = 0.0
+    land_note: str = ""
 
     @property
     def heating(self) -> bool:
@@ -173,6 +177,13 @@ COPS = {"A": _dc_cop, "B": lambda c, t: np.full_like(t, 4.7, dtype=float),
         "F": lambda c, t: np.full_like(t, 4.7, dtype=float)}
 DESIGN_T = {"A": 35.0, "B": 32.0, "C": 15.0, "D": 32.0, "E": 35.0, "F": 32.0}
 
+ACRE_HA = 0.404686
+LAND_ND = ("$50,000/acre: what farmland near a planned data center can fetch (Farm Progress, Jun 2026: tracts "
+           "that would sell for $10,000 an acre bring $50,000 or more to host a data center). For scale, ND cropland "
+           "averages $2,800/acre (USDA NASS, Jul 2026), Cass County farmland sold for $9,200/acre in Sep 2026, and a "
+           "serviced 6.8-acre industrial lot near Fargo is listed at $1.7M (~$250,000/acre, CBRE). The x0.2 / x5 "
+           "sensitivity spans those.")
+
 CASES = {
     "A": Case("A", "AI data center, 100 MW IT (Fargo / Ellendale, ND)", "fargo", 100e6, 27.0, 230.0, 1.2, 0.075,
               "Big, growing market; chillers sit idle except on hot days, so the ice bank competes with idle capacity.",
@@ -187,7 +198,8 @@ CASES = {
               tou_note="Xcel ND D17 energy 5.674 c on-peak / 3.018 c off-peak plus a flat 3.54 c fuel/rider adder that "
                        "keeps the 7.5 c all-hours average; off-peak demand above on-peak billed at $2.10/kW.",
               demand_note="Xcel Energy ND General Time of Day (D17) on-peak demand, $15.38 Jun-Sep / $11.03 Oct-May, "
-                          "less the $2.10 transmission-voltage discount (NDPSC PU-24-376 tariff sheets)."),
+                          "less the $2.10 transmission-voltage discount (NDPSC PU-24-376 tariff sheets).",
+              land_usd_ha=50_000 / ACRE_HA, land_note=LAND_ND),
     "B": Case("B", "Hospital, 3.5 MW cooling + 1.9 MW heating (Minneapolis, MN), gas-heated BAU", "minneapolis",
               3.5e6, 4.0, 430.0, 1.5, 0.125,
               "Heating and cooling: a heat pump that draws its heat from the pit makes ice all winter.",
@@ -208,7 +220,10 @@ CASES = {
               tou_note="On/off-peak spread from Xcel's General TOD energy charges (8.269 / 4.594 c, SD rate book, used "
                        "as a proxy for MN) plus a flat adder keeping the 12.5 c average; off-peak excess demand $3/kW.",
               demand_note="Xcel Energy MN General Time of Day demand, $19.86 summer / $15.27 winter "
-                          "(2026 rates proposed in the MN electric rate case)."),
+                          "(2026 rates proposed in the MN electric rate case).",
+              land_usd_ha=117_000 / ACRE_HA,
+              land_note="$117,000/acre: industrial land on the I-94 corridor outside the Twin Cities, listed at under "
+                        "$117,000 an acre (Crexi, 2026). A hospital campus in the city would pay more."),
     "C": Case("C", "Salmon processor, 1.5 MWth (Naknek, Bristol Bay, AK)", "dillingham", 1.5e6, 1.5, 710.0, 1.2, 0.45,
               "Best seasonal match: long freezing winter, six-week summer burst, diesel power.",
               "Ammonia refrigeration with evaporative condensers, COP 3. Electricity 45 c/kWh (diesel self-generation; Naknek fuel $6.75/gal). "
@@ -218,13 +233,17 @@ CASES = {
               demand_summer=12.0, demand_winter=12.0,
               demand_note="Nushagak Cooperative (Dillingham) Large Commercial Seasonal rate, $12.00/kW; Naknek Electric's "
                           "tariff is not published online. A self-generating plant pays none (generators are in the "
-                          "electrical service cost)."),
+                          "electrical service cost).",
+              land_usd_ha=20_000 / ACRE_HA,
+              land_note="$20,000/acre for waterfront industrial land in Naknek (assumption; no published sales). "
+                        "The pit is about 0.2 ha, so the charge is small at any plausible price."),
     "D": Case("D", "Year-round process cooling, 1 MWth at 5 degC (Fargo, ND)", "fargo", 1.0e6, 3.0, 430.0, 1.2, 0.075,
               "Tests cooling all year: thermosiphons serve the load directly in winter and the store carries summer.",
               "BAU: air-cooled chiller plus a dry-cooler economiser that cools for free below -3 degC (no water).",
               extra_bau_capex_usd_kw=60.0, demand_summer=15.38, demand_winter=11.03,
               demand_note="Xcel Energy ND General Service (D16) at secondary voltage, $15.38 Jun-Sep / $11.03 Oct-May "
-                          "(NDPSC PU-24-376 tariff sheets)."),
+                          "(NDPSC PU-24-376 tariff sheets).",
+              land_usd_ha=50_000 / ACRE_HA, land_note=LAND_ND),
 }
 
 # Variant of A: an air-cooled data hall (chilled water to CRAH coils at 18 / 26 degC). Same site, plant cost,

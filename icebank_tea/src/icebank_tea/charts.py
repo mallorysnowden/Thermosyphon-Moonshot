@@ -19,14 +19,14 @@ SURFACE, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
 # One fixed color per cost item across both pies (orders validated for adjacent CVD / normal-vision separation)
 COLOR = {"plant": "#2a78d6", "elec_service": "#eb6834", "thermosiphons": "#eda100", "pit": "#e87ba4",
          "discharge": "#008300", "energy": "#6250d6", "demand": "#e34948", "om": "#1baf7a",
-         "water": "#8a8986"}  # water only appears for tower plants; a neutral, not a ninth hue
+         "water": "#8a8986", "land": "#b8b6ae"}  # water only appears for tower plants; a neutral, not a ninth hue
 NAME = {"plant": "Chiller plant (capital)", "elec_service": "Electrical service (capital)",
         "thermosiphons": "Thermosiphons (capital)", "pit": "Insulated pit (capital)",
         "discharge": "Pumps, HX + dry cooler (capital)", "energy": "Electricity (energy)",
         "demand": "Demand charges", "om": "Operations and maintenance",
-        "water": "Cooling-tower water and sewer"}
+        "water": "Cooling-tower water and sewer", "land": "Land under the pit"}
 BAU_ORDER = ["plant", "demand", "energy", "elec_service", "om", "water"]
-ICE_ORDER = ["pit", "thermosiphons", "discharge", "demand", "om", "elec_service", "energy", "water"]
+ICE_ORDER = ["pit", "thermosiphons", "discharge", "land", "demand", "om", "elec_service", "energy", "water"]
 LOW, HIGH = "#2a78d6", "#eb6834"
 
 def esc(t: str) -> str:
@@ -48,7 +48,8 @@ def assumptions(res, ci: CostInputs, years: int) -> tuple[str, str, str]:
            f"${ci.elec_service_usd_kwe:.0f}/kWe of peak draw; {ci.life_mech:.0f}-yr life")
     ice = (f"Ice only (no chiller): {r['n_units']:,} thermosiphons at ${r['unit_usd']:.0f} each "
            f"(raw material x {ci.index:g}); {r['pit_ha']:.1f} ha x {d['depth_m']:.0f} m pit "
-           f"({fmt_design(d)}); pumps at {ci.pump_cop:.0f} kW cooling per kWe, same electrical service cost; "
+           f"({fmt_design(d)}) on {r['land_ha']:.1f} ha of land at ${c.land_usd_ha * ci.land_mult * 0.404686:,.0f}/acre; "
+           f"pumps at {ci.pump_cop:.0f} kW cooling per kWe, same electrical service cost; "
            f"worst-year unmet <= 0.1%; {ci.life_icebank:.0f}-yr life, first cooling after one winter")
     both = (f"Both: {100 * ci.rate:.0f}% discount rate, mass-production (NOAK) costs, median of {years} synthetic "
             f"weather years, {b['cold_mwh']:,.0f} MWh of cooling a year")

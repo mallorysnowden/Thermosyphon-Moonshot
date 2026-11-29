@@ -35,6 +35,11 @@ class CostInputs:
     max_factory_len_m: float = 12.0    # longest unit that ships sealed in a 40 ft container
     field_joint_usd: float = 150.0     # longer units: one orbital friction-stir joint + on-site charge and test (assumption)
     pit_mult: float = 1.0
+    # Land under the pit: the tube field plus sloped walls (2 horizontal : 1 vertical, as in Danish pit stores)
+    # and a 10 m strip all round for the berm, cover anchoring and an access road
+    pit_side_slope: float = 2.0
+    pit_margin_m: float = 10.0
+    land_mult: float = 1.0             # sensitivity knob on the case's land price
     pit_ice_premium: float = 1.2       # cover anchoring and tube-rack structure for ice
     discharge_usd_kw: float = 40.0     # plate HX, pumps, piping, controls per kWth (x1.2 for N+1 pumps)
     icebank_om_frac: float = 0.01
@@ -99,6 +104,12 @@ def pit_usd_per_m3(volume_m3: float, c: CostInputs) -> float:
     """Danish pit-storage power law (EUR 2015/m3 = 2240 V^-0.37; Marstal, Dronninglund, Vojens, Gram,
     Toftlund), x1.08 USD/EUR, x1.35 escalation to 2026 (assumption), x ice premium."""
     return 2240.0 * max(volume_m3, 1000.0) ** -0.37 * 1.08 * 1.35 * c.pit_ice_premium * c.pit_mult
+
+
+def land_ha(field_m2: float, depth_m: float, c: CostInputs) -> float:
+    """Land taken by a square pit whose tube field covers field_m2, with sloped walls and a perimeter strip."""
+    side = math.sqrt(field_m2) + 2 * (c.pit_side_slope * depth_m + c.pit_margin_m)
+    return side * side / 1e4
 
 
 def with_foak(c: CostInputs) -> CostInputs:
