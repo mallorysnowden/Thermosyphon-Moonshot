@@ -10,12 +10,12 @@ Cost of cooling in $ per MWh of cold delivered (median year), and the ratio to B
 
 | Case | Why this case | BAU $/MWh | of which demand charges | Ice + full backup | Ice + 30% backup | Ice only | Ice only at FOAK |
 |---|---|---|---|---|---|---|---|
-| AI data center, 100 MW IT (Fargo / Ellendale, ND) | Big, growing market; chillers sit idle except on hot days, so the ice bank competes with idle capacity. | 259 | 37 | 292 (1.13) | 190 (0.73) | 170 (0.65) | 247 (0.95) |
-| Hospital, 3.5 MW cooling + 1.9 MW heating (Minneapolis, MN), gas-heated BAU | Heating and cooling: a heat pump that draws its heat from the pit makes ice all winter. | 67 | 6 | 67 (1.01) | 92 (1.38) | 104 (1.56) | 145 (2.18) |
-| Salmon processor, 1.5 MWth (Naknek, Bristol Bay, AK) | Best seasonal match: long freezing winter, six-week summer burst, diesel power. | 385 | 13 | 417 (1.08) | 344 (0.89) | 292 (0.76) | 424 (1.10) |
-| Year-round process cooling, 1 MWth at 5 degC (Fargo, ND) | Tests cooling all year: thermosiphons serve the load directly in winter and the store carries summer. | 25 | 4 | 67 (2.63) | 127 (4.99) | 139 (5.45) | 210 (8.23) |
-| Air-cooled data center, 100 MW IT (Fargo / Ellendale, ND) | Tests an air-cooled hall: far more chiller hours, but pit water must stay below 13 degC. | 44 | 9 | 66 (1.51) | 67 (1.53) | 78 (1.78) | 122 (2.79) |
-| Hospital, 3.5 MW cooling + 1.9 MW heating (Minneapolis, MN), electrified BAU | Same hospital, but the comparison is an all-electric plant with air-source heat pumps. | 98 | 13 | 99 (1.00) | 97 (0.99) | 123 (1.25) | 164 (1.67) |
+| AI data center, 100 MW IT (Fargo / Ellendale, ND) | Big, growing market; chillers sit idle except on hot days, so the ice bank competes with idle capacity. | 259 | 37 | 293 (1.13) | 192 (0.74) | 173 (0.67) | 250 (0.97) |
+| Hospital, 3.5 MW cooling + 1.9 MW heating (Minneapolis, MN), gas-heated BAU | Heating and cooling: a heat pump that draws its heat from the pit makes ice all winter. | 67 | 6 | 68 (1.03) | 95 (1.43) | 108 (1.63) | 150 (2.25) |
+| Salmon processor, 1.5 MWth (Naknek, Bristol Bay, AK) | Best seasonal match: long freezing winter, six-week summer burst, diesel power. | 385 | 13 | 420 (1.09) | 348 (0.90) | 297 (0.77) | 428 (1.11) |
+| Year-round process cooling, 1 MWth at 5 degC (Fargo, ND) | Tests cooling all year: thermosiphons serve the load directly in winter and the store carries summer. | 25 | 4 | 68 (2.69) | 130 (5.09) | 142 (5.56) | 212 (8.35) |
+| Air-cooled data center, 100 MW IT (Fargo / Ellendale, ND) | Tests an air-cooled hall: far more chiller hours, but pit water must stay below 13 degC. | 44 | 9 | 67 (1.52) | 69 (1.58) | 82 (1.86) | 126 (2.87) |
+| Hospital, 3.5 MW cooling + 1.9 MW heating (Minneapolis, MN), electrified BAU | Same hospital, but the comparison is an all-electric plant with air-source heat pumps. | 98 | 13 | 100 (1.01) | 101 (1.03) | 127 (1.29) | 169 (1.71) |
 
 Smart charging: the 30% backup also charges the pit in off-peak hours wherever that lowers the annual cost. It is used in case(s) A, B, D, E, F; elsewhere the 30% backup only covers what the pit cannot. FOAK costs are quoted against the BAU cost above.
 
@@ -30,63 +30,63 @@ A water-to-water heat pump draws its heat from the pit and so makes ice; boilers
 | Case | Config | Annual cost, $k | Ratio | Pit heat pump size | Heat from pit heat pump | Thermosiphons | Pit | Gas, $k | Heat pumps (capital), $k |
 |---|---|---|---|---|---|---|---|---|---|
 | B | Conventional (BAU) | 880 | 1.00 | - | 0% | - | - | 199 | 0 |
-| B | Ice + full backup chiller | 888 | 1.01 | 0% | 0% | 331 at 1 m pitch | 3,310 m3 (0.03 ha) | 199 | 0 |
-| B | Ice + 30% backup chiller (smart charging) | 1,210 | 1.38 | 75% | 99% | 1,404 at 2 m pitch | 56,160 m3 (0.56 ha) | 2 | 63 |
-| B | Ice only (no chiller) | 1,374 | 1.56 | 25% | 59% | 8,210 at 1 m pitch | 82,100 m3 (0.82 ha) | 81 | 21 |
+| B | Ice + full backup chiller | 904 | 1.03 | 0% | 0% | 331 at 1 m pitch | 3,310 m3 (0.03 ha) | 199 | 0 |
+| B | Ice + 30% backup chiller (smart charging) | 1,255 | 1.43 | 75% | 99% | 1,404 at 2 m pitch | 56,160 m3 (0.56 ha) | 2 | 63 |
+| B | Ice only (no chiller) | 1,431 | 1.63 | 25% | 59% | 8,210 at 1 m pitch | 82,100 m3 (0.82 ha) | 81 | 21 |
 
 B: 7,080 MWh of heat and 6,114 MWh of cold a year (median).
 
-Best feasible ice-bank option at each heat-pump size (B), ratio to BAU: 0% -> 1.01, 25% -> 1.07, 50% -> 1.09, 75% -> 1.12, 100% -> 1.15.
+Best feasible ice-bank option at each heat-pump size (B), ratio to BAU: 0% -> 1.03, 25% -> 1.08, 50% -> 1.11, 75% -> 1.14, 100% -> 1.17.
 
 **F. Hospital, 3.5 MW cooling + 1.9 MW heating (Minneapolis, MN), electrified BAU.**
 
 | Case | Config | Annual cost, $k | Ratio | Pit heat pump size | Heat from pit heat pump | Thermosiphons | Pit | Gas, $k | Heat pumps (capital), $k |
 |---|---|---|---|---|---|---|---|---|---|
 | F | Conventional (BAU) | 1,299 | 1.00 | - | 0% | - | - | 0 | 117 |
-| F | Ice + full backup chiller | 1,302 | 1.00 | 0% | 0% | 331 at 1 m pitch | 3,310 m3 (0.03 ha) | 0 | 117 |
-| F | Ice + 30% backup chiller (smart charging) | 1,284 | 0.99 | 100% | 100% | 1,018 at 2 m pitch | 61,080 m3 (0.41 ha) | 0 | 84 |
-| F | Ice only (no chiller) | 1,623 | 1.25 | 50% | 88% | 8,210 at 1 m pitch | 82,100 m3 (0.82 ha) | 0 | 100 |
+| F | Ice + full backup chiller | 1,317 | 1.01 | 0% | 0% | 331 at 1 m pitch | 3,310 m3 (0.03 ha) | 0 | 117 |
+| F | Ice + 30% backup chiller (smart charging) | 1,336 | 1.03 | 100% | 100% | 1,018 at 2 m pitch | 61,080 m3 (0.41 ha) | 0 | 84 |
+| F | Ice only (no chiller) | 1,680 | 1.29 | 50% | 88% | 8,210 at 1 m pitch | 82,100 m3 (0.82 ha) | 0 | 100 |
 
 F: 7,080 MWh of heat and 6,114 MWh of cold a year (median).
 
-Best feasible ice-bank option at each heat-pump size (F), ratio to BAU: 0% -> 1.00, 25% -> 1.02, 50% -> 1.04, 75% -> 1.00, 100% -> 0.99.
+Best feasible ice-bank option at each heat-pump size (F), ratio to BAU: 0% -> 1.01, 25% -> 1.04, 50% -> 1.07, 75% -> 1.04, 100% -> 1.03.
 
 
 ## Best ice-only design per case
 
 | Case | Thermosiphons | Cost per unit | Ice per unit per winter | Design | Pit | Worst-year unmet | Store 50% / 90% full |
 |---|---|---|---|---|---|---|---|
-| A | 21,518 | $466 | 1114 kWh | 1.5 m pitch, 25 m2 fins, 10 m deep, dry cooler 10% of peak | 484,155 m3 (4.84 ha) | 0.00% | Jan 20 / Mar 04 |
-| B | 8,210 | $466 | 484 kWh | 1 m pitch, 25 m2 fins, 10 m deep, pit heat pump 25% of peak heat | 82,100 m3 (0.82 ha) | 0.00% | Jan 07 / Feb 16 |
-| C | 1,531 | $466 | 928 kWh | 1 m pitch, 25 m2 fins, 10 m deep | 15,310 m3 (0.15 ha) | 0.00% | Dec 16 / Jan 20 |
-| D | 9,491 | $560 | 1097 kWh | 1 m pitch, 40 m2 fins, 10 m deep | 94,910 m3 (0.95 ha) | 0.00% | Jan 05 / Jan 27 |
-| E | 199,319 | $466 | 1495 kWh | 2 m pitch, 25 m2 fins, 10 m deep | 7,972,760 m3 (79.73 ha) | 0.00% | Jan 21 / Mar 02 |
-| F | 8,210 | $466 | 303 kWh | 1 m pitch, 25 m2 fins, 10 m deep, pit heat pump 50% of peak heat | 82,100 m3 (0.82 ha) | 0.00% | Dec 27 / Mar 17 |
+| A | 21,518 | $466 | 1114 kWh | 1.5 m pitch, 25 m2 fins, 10 m deep, dry cooler 10% of peak | 484,155 m3 (4.84 ha; 7.8 ha of land) | 0.00% | Jan 20 / Mar 04 |
+| B | 8,210 | $466 | 484 kWh | 1 m pitch, 25 m2 fins, 10 m deep, pit heat pump 25% of peak heat | 82,100 m3 (0.82 ha; 2.3 ha of land) | 0.00% | Jan 07 / Feb 16 |
+| C | 1,531 | $466 | 928 kWh | 1 m pitch, 25 m2 fins, 10 m deep | 15,310 m3 (0.15 ha; 1.0 ha of land) | 0.00% | Dec 16 / Jan 20 |
+| D | 9,491 | $560 | 1097 kWh | 1 m pitch, 40 m2 fins, 10 m deep | 94,910 m3 (0.95 ha; 2.5 ha of land) | 0.00% | Jan 05 / Jan 27 |
+| E | 199,319 | $466 | 1495 kWh | 2 m pitch, 25 m2 fins, 10 m deep | 7,972,760 m3 (79.73 ha; 90.8 ha of land) | 0.00% | Jan 21 / Mar 02 |
+| F | 8,210 | $466 | 303 kWh | 1 m pitch, 25 m2 fins, 10 m deep, pit heat pump 50% of peak heat | 82,100 m3 (0.82 ha; 2.3 ha of land) | 0.00% | Dec 27 / Mar 17 |
 
 ## Where the money goes ($ per MWh of cold; hospital cases B and F: per MWh of heat + cold)
 
 Ice-bank options:
 
-| Case | Config | Thermosiphons | Pit | Pumps + HX | Dry cooler | Backup chiller | Heat pumps | Electrical service | Energy | Demand charges | Gas | Water | O&M | Total |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| A | Ice + full backup chiller | 21 | 21 | 22 | 0 | 106 | 0 | 58 | 6 | 24 | 0 | 0 | 32 | 292 |
-| A | Ice + 30% backup chiller (smart charging) | 21 | 47 | 22 | 0 | 36 | 0 | 22 | 16 | 8 | 0 | 0 | 18 | 190 |
-| A | Ice only (no chiller) | 46 | 69 | 22 | 3 | 0 | 0 | 8 | 2 | 6 | 0 | 0 | 14 | 170 |
-| B | Ice + full backup chiller | 1 | 5 | 1 | 0 | 12 | 0 | 5 | 15 | 6 | 15 | 4 | 4 | 67 |
-| B | Ice + 30% backup chiller (smart charging) | 5 | 30 | 1 | 0 | 4 | 5 | 3 | 32 | 6 | 0 | 1 | 6 | 92 |
-| B | Ice only (no chiller) | 29 | 37 | 1 | 0 | 0 | 2 | 1 | 17 | 3 | 6 | 0 | 7 | 104 |
-| C | Ice + full backup chiller | 16 | 58 | 7 | 0 | 109 | 0 | 37 | 142 | 10 | 0 | 3 | 35 | 417 |
-| C | Ice + 30% backup chiller (smart charging) | 73 | 173 | 7 | 0 | 33 | 0 | 13 | 11 | 1 | 0 | 0 | 33 | 344 |
-| C | Ice only (no chiller) | 73 | 173 | 7 | 0 | 0 | 0 | 2 | 11 | 1 | 0 | 0 | 25 | 292 |
-| D | Ice + full backup chiller | 16 | 26 | 1 | 0 | 5 | 0 | 2 | 9 | 3 | 0 | 0 | 5 | 67 |
-| D | Ice + 30% backup chiller (smart charging) | 53 | 54 | 1 | 0 | 2 | 0 | 1 | 4 | 2 | 0 | 0 | 11 | 127 |
-| D | Ice only (no chiller) | 61 | 62 | 1 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 12 | 139 |
-| E | Ice + full backup chiller | 18 | 8 | 2 | 0 | 9 | 0 | 8 | 12 | 7 | 0 | 0 | 5 | 66 |
-| E | Ice + 30% backup chiller (smart charging) | 21 | 24 | 2 | 0 | 3 | 0 | 3 | 8 | 1 | 0 | 0 | 5 | 67 |
-| E | Ice only (no chiller) | 34 | 32 | 2 | 0 | 0 | 0 | 1 | 2 | 1 | 0 | 0 | 7 | 78 |
-| F | Ice + full backup chiller | 1 | 5 | 1 | 0 | 12 | 9 | 5 | 43 | 13 | 0 | 4 | 6 | 99 |
-| F | Ice + 30% backup chiller (smart charging) | 6 | 31 | 1 | 0 | 4 | 6 | 3 | 32 | 6 | 0 | 1 | 6 | 97 |
-| F | Ice only (no chiller) | 29 | 37 | 1 | 0 | 0 | 8 | 4 | 28 | 7 | 0 | 0 | 9 | 123 |
+| Case | Config | Thermosiphons | Pit | Land | Pumps + HX | Dry cooler | Backup chiller | Heat pumps | Electrical service | Energy | Demand charges | Gas | Water | O&M | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A | Ice + full backup chiller | 21 | 21 | 1 | 22 | 0 | 106 | 0 | 58 | 6 | 24 | 0 | 0 | 32 | 293 |
+| A | Ice + 30% backup chiller (smart charging) | 21 | 47 | 2 | 22 | 0 | 36 | 0 | 22 | 16 | 8 | 0 | 0 | 18 | 192 |
+| A | Ice only (no chiller) | 46 | 69 | 4 | 22 | 3 | 0 | 0 | 8 | 2 | 6 | 0 | 0 | 14 | 173 |
+| B | Ice + full backup chiller | 1 | 5 | 1 | 1 | 0 | 12 | 0 | 5 | 15 | 6 | 15 | 4 | 4 | 68 |
+| B | Ice + 30% backup chiller (smart charging) | 5 | 30 | 3 | 1 | 0 | 4 | 5 | 3 | 32 | 6 | 0 | 1 | 6 | 95 |
+| B | Ice only (no chiller) | 29 | 37 | 4 | 1 | 0 | 0 | 2 | 1 | 17 | 3 | 6 | 0 | 7 | 108 |
+| C | Ice + full backup chiller | 16 | 58 | 3 | 7 | 0 | 109 | 0 | 37 | 142 | 10 | 0 | 3 | 35 | 420 |
+| C | Ice + 30% backup chiller (smart charging) | 73 | 173 | 4 | 7 | 0 | 33 | 0 | 13 | 11 | 1 | 0 | 0 | 33 | 348 |
+| C | Ice only (no chiller) | 73 | 173 | 4 | 7 | 0 | 0 | 0 | 2 | 11 | 1 | 0 | 0 | 25 | 297 |
+| D | Ice + full backup chiller | 16 | 26 | 1 | 1 | 0 | 5 | 0 | 2 | 9 | 3 | 0 | 0 | 5 | 68 |
+| D | Ice + 30% backup chiller (smart charging) | 53 | 54 | 3 | 1 | 0 | 2 | 0 | 1 | 4 | 2 | 0 | 0 | 11 | 130 |
+| D | Ice only (no chiller) | 61 | 62 | 3 | 1 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 12 | 142 |
+| E | Ice + full backup chiller | 18 | 8 | 0 | 2 | 0 | 9 | 0 | 8 | 12 | 7 | 0 | 0 | 5 | 67 |
+| E | Ice + 30% backup chiller (smart charging) | 28 | 18 | 1 | 2 | 0 | 3 | 0 | 3 | 8 | 1 | 0 | 0 | 5 | 69 |
+| E | Ice only (no chiller) | 34 | 32 | 4 | 2 | 0 | 0 | 0 | 1 | 2 | 1 | 0 | 0 | 7 | 82 |
+| F | Ice + full backup chiller | 1 | 5 | 1 | 1 | 0 | 12 | 9 | 5 | 43 | 13 | 0 | 4 | 6 | 100 |
+| F | Ice + 30% backup chiller (smart charging) | 6 | 31 | 4 | 1 | 0 | 4 | 6 | 3 | 32 | 6 | 0 | 1 | 6 | 101 |
+| F | Ice only (no chiller) | 29 | 37 | 4 | 1 | 0 | 0 | 8 | 4 | 28 | 7 | 0 | 0 | 9 | 127 |
 
 Conventional (BAU):
 
@@ -103,85 +103,93 @@ Conventional (BAU):
 
 | Case | Input | Base | Low | High |
 |---|---|---|---|---|
-| A | BAU plant $/kW (x0.6 / x1.5) | 0.65 | 0.87 | 0.50 |
-| A | FOAK costs (NOAK / FOAK) | 0.65 | 0.65 | 0.95 |
-| A | Electrical service cost ($0 / $1,500 per kWe) | 0.65 | 0.78 | 0.54 |
-| A | Pit cost (x0.7 / x1.5) | 0.65 | 0.57 | 0.80 |
-| A | Demand charge (none / x2, e.g. 12-month ratchet) | 0.65 | 0.74 | 0.59 |
-| A | Aluminium price (world $2.85 / US $5.3 x1.2) | 0.65 | 0.57 | 0.69 |
-| A | Finished/raw index (2.0 / 3.5) | 0.65 | 0.62 | 0.73 |
-| A | Discount rate (6% / 10%) | 0.65 | 0.61 | 0.69 |
-| A | Condenser conductance (3 / 8 W/m2K) | 0.65 | 0.68 | 0.64 |
-| A | Electricity price (x0.67 / x1.5) | 0.65 | 0.66 | 0.64 |
-| A | Trim chillers (air-cooled / water-cooled + towers) | 0.65 | 0.65 | 0.64 |
-| B | BAU plant $/kW (x0.6 / x1.5) | 1.01 | 1.06 | 0.96 |
-| B | Pit cost (x0.7 / x1.5) | 1.01 | 0.99 | 1.05 |
-| B | FOAK costs (NOAK / FOAK) | 1.01 | 1.01 | 1.06 |
-| B | Discount rate (6% / 10%) | 1.01 | 1.00 | 1.02 |
-| B | Electrical service cost ($0 / $1,500 per kWe) | 1.01 | 1.00 | 1.02 |
-| B | Aluminium price (world $2.85 / US $5.3 x1.2) | 1.01 | 1.00 | 1.01 |
-| B | Finished/raw index (2.0 / 3.5) | 1.01 | 1.01 | 1.02 |
-| B | Electricity price (x0.67 / x1.5) | 1.01 | 1.01 | 1.01 |
-| B | Water + sewer price (x0.5 / x2) | 1.01 | 1.01 | 1.01 |
-| B | Demand charge (none / x2, e.g. 12-month ratchet) | 1.01 | 1.01 | 1.01 |
-| B | Condenser conductance (3 / 8 W/m2K) | 1.01 | 1.01 | 1.01 |
-| B | Gas price (x0.67 / x1.5) | 1.01 | 1.01 | 1.01 |
-| B | Pit heat pump $/kW (x0.6 / x1.5) | 1.01 | 1.01 | 1.01 |
-| C | Pit cost (x0.7 / x1.5) | 0.76 | 0.61 | 1.01 |
-| C | FOAK costs (NOAK / FOAK) | 0.76 | 0.76 | 1.10 |
-| C | BAU plant $/kW (x0.6 / x1.5) | 0.76 | 0.92 | 0.63 |
-| C | Electricity price (x0.67 / x1.5) | 0.76 | 0.88 | 0.63 |
-| C | Discount rate (6% / 10%) | 0.76 | 0.68 | 0.84 |
-| C | Electrical service cost ($0 / $1,500 per kWe) | 0.76 | 0.83 | 0.68 |
-| C | Aluminium price (world $2.85 / US $5.3 x1.2) | 0.76 | 0.67 | 0.80 |
-| C | Finished/raw index (2.0 / 3.5) | 0.76 | 0.72 | 0.84 |
-| C | Condenser conductance (3 / 8 W/m2K) | 0.76 | 0.80 | 0.72 |
-| C | Demand charge (none / x2, e.g. 12-month ratchet) | 0.76 | 0.78 | 0.74 |
-| C | Water + sewer price (x0.5 / x2) | 0.76 | 0.76 | 0.75 |
-| D | FOAK costs (NOAK / FOAK) | 2.63 | 2.63 | 3.67 |
-| D | Pit cost (x0.7 / x1.5) | 2.63 | 2.30 | 3.19 |
-| D | Electricity price (x0.67 / x1.5) | 2.63 | 2.97 | 2.28 |
-| D | Demand charge (none / x2, e.g. 12-month ratchet) | 2.63 | 2.95 | 2.39 |
-| D | BAU plant $/kW (x0.6 / x1.5) | 2.63 | 2.87 | 2.40 |
-| D | Discount rate (6% / 10%) | 2.63 | 2.40 | 2.86 |
-| D | Aluminium price (world $2.85 / US $5.3 x1.2) | 2.63 | 2.33 | 2.76 |
-| D | Finished/raw index (2.0 / 3.5) | 2.63 | 2.49 | 2.90 |
-| D | Electrical service cost ($0 / $1,500 per kWe) | 2.63 | 2.72 | 2.51 |
-| D | Condenser conductance (3 / 8 W/m2K) | 2.63 | 2.68 | 2.59 |
-| E | FOAK costs (NOAK / FOAK) | 1.51 | 1.51 | 2.02 |
-| E | Demand charge (none / x2, e.g. 12-month ratchet) | 1.51 | 1.69 | 1.39 |
-| E | Aluminium price (world $2.85 / US $5.3 x1.2) | 1.51 | 1.33 | 1.59 |
-| E | Finished/raw index (2.0 / 3.5) | 1.51 | 1.43 | 1.68 |
-| E | Electricity price (x0.67 / x1.5) | 1.51 | 1.61 | 1.39 |
-| E | Electrical service cost ($0 / $1,500 per kWe) | 1.51 | 1.60 | 1.43 |
-| E | BAU plant $/kW (x0.6 / x1.5) | 1.51 | 1.60 | 1.43 |
-| E | Discount rate (6% / 10%) | 1.51 | 1.43 | 1.59 |
-| E | Pit cost (x0.7 / x1.5) | 1.51 | 1.45 | 1.61 |
-| E | Condenser conductance (3 / 8 W/m2K) | 1.51 | 1.52 | 1.51 |
-| F | Pit cost (x0.7 / x1.5) | 0.99 | 0.88 | 1.16 |
-| F | BAU plant $/kW (x0.6 / x1.5) | 0.99 | 1.06 | 0.91 |
-| F | FOAK costs (NOAK / FOAK) | 0.99 | 0.99 | 1.14 |
-| F | Demand charge (none / x2, e.g. 12-month ratchet) | 0.99 | 1.06 | 0.93 |
-| F | Air-source heat pump $/kW (x0.6 / x1.5) | 0.99 | 1.03 | 0.94 |
-| F | Discount rate (6% / 10%) | 0.99 | 0.94 | 1.03 |
-| F | Electricity price (x0.67 / x1.5) | 0.99 | 1.03 | 0.94 |
-| F | Pit heat pump $/kW (x0.6 / x1.5) | 0.99 | 0.96 | 1.03 |
-| F | Electrical service cost ($0 / $1,500 per kWe) | 0.99 | 1.01 | 0.96 |
-| F | Water + sewer price (x0.5 / x2) | 0.99 | 1.00 | 0.96 |
-| F | Aluminium price (world $2.85 / US $5.3 x1.2) | 0.99 | 0.97 | 1.00 |
-| F | Finished/raw index (2.0 / 3.5) | 0.99 | 0.98 | 1.01 |
-| F | Condenser conductance (3 / 8 W/m2K) | 0.99 | 0.99 | 0.99 |
-| F | Gas price (x0.67 / x1.5) | 0.99 | 0.99 | 0.99 |
+| A | BAU plant $/kW (x0.6 / x1.5) | 0.67 | 0.89 | 0.51 |
+| A | FOAK costs (NOAK / FOAK) | 0.67 | 0.67 | 0.97 |
+| A | Electrical service cost ($0 / $1,500 per kWe) | 0.67 | 0.80 | 0.55 |
+| A | Pit cost (x0.7 / x1.5) | 0.67 | 0.58 | 0.81 |
+| A | Demand charge (none / x2, e.g. 12-month ratchet) | 0.67 | 0.75 | 0.60 |
+| A | Aluminium price (world $2.85 / US $5.3 x1.2) | 0.67 | 0.59 | 0.71 |
+| A | Finished/raw index (2.0 / 3.5) | 0.67 | 0.63 | 0.74 |
+| A | Discount rate (6% / 10%) | 0.67 | 0.63 | 0.71 |
+| A | Land price (x0.2 / x5) | 0.67 | 0.66 | 0.73 |
+| A | Condenser conductance (3 / 8 W/m2K) | 0.67 | 0.70 | 0.65 |
+| A | Electricity price (x0.67 / x1.5) | 0.67 | 0.68 | 0.66 |
+| A | Trim chillers (air-cooled / water-cooled + towers) | 0.67 | 0.67 | 0.66 |
+| B | BAU plant $/kW (x0.6 / x1.5) | 1.03 | 1.08 | 0.98 |
+| B | Land price (x0.2 / x5) | 1.03 | 1.01 | 1.10 |
+| B | Pit cost (x0.7 / x1.5) | 1.03 | 1.00 | 1.07 |
+| B | FOAK costs (NOAK / FOAK) | 1.03 | 1.03 | 1.08 |
+| B | Discount rate (6% / 10%) | 1.03 | 1.01 | 1.04 |
+| B | Aluminium price (world $2.85 / US $5.3 x1.2) | 1.03 | 1.02 | 1.03 |
+| B | Finished/raw index (2.0 / 3.5) | 1.03 | 1.02 | 1.03 |
+| B | Electricity price (x0.67 / x1.5) | 1.03 | 1.03 | 1.02 |
+| B | Electrical service cost ($0 / $1,500 per kWe) | 1.03 | 1.02 | 1.03 |
+| B | Water + sewer price (x0.5 / x2) | 1.03 | 1.03 | 1.02 |
+| B | Demand charge (none / x2, e.g. 12-month ratchet) | 1.03 | 1.03 | 1.02 |
+| B | Gas price (x0.67 / x1.5) | 1.03 | 1.03 | 1.02 |
+| B | Condenser conductance (3 / 8 W/m2K) | 1.03 | 1.03 | 1.03 |
+| B | Pit heat pump $/kW (x0.6 / x1.5) | 1.03 | 1.03 | 1.03 |
+| C | Pit cost (x0.7 / x1.5) | 0.77 | 0.62 | 1.02 |
+| C | FOAK costs (NOAK / FOAK) | 0.77 | 0.77 | 1.11 |
+| C | BAU plant $/kW (x0.6 / x1.5) | 0.77 | 0.93 | 0.64 |
+| C | Electricity price (x0.67 / x1.5) | 0.77 | 0.89 | 0.64 |
+| C | Discount rate (6% / 10%) | 0.77 | 0.69 | 0.85 |
+| C | Electrical service cost ($0 / $1,500 per kWe) | 0.77 | 0.84 | 0.69 |
+| C | Aluminium price (world $2.85 / US $5.3 x1.2) | 0.77 | 0.68 | 0.81 |
+| C | Finished/raw index (2.0 / 3.5) | 0.77 | 0.73 | 0.85 |
+| C | Condenser conductance (3 / 8 W/m2K) | 0.77 | 0.81 | 0.73 |
+| C | Land price (x0.2 / x5) | 0.77 | 0.76 | 0.81 |
+| C | Demand charge (none / x2, e.g. 12-month ratchet) | 0.77 | 0.80 | 0.75 |
+| C | Water + sewer price (x0.5 / x2) | 0.77 | 0.77 | 0.76 |
+| D | FOAK costs (NOAK / FOAK) | 2.69 | 2.69 | 3.73 |
+| D | Pit cost (x0.7 / x1.5) | 2.69 | 2.35 | 3.24 |
+| D | Electricity price (x0.67 / x1.5) | 2.69 | 3.04 | 2.32 |
+| D | Demand charge (none / x2, e.g. 12-month ratchet) | 2.69 | 3.01 | 2.44 |
+| D | Discount rate (6% / 10%) | 2.69 | 2.44 | 2.93 |
+| D | BAU plant $/kW (x0.6 / x1.5) | 2.69 | 2.93 | 2.45 |
+| D | Aluminium price (world $2.85 / US $5.3 x1.2) | 2.69 | 2.39 | 2.82 |
+| D | Finished/raw index (2.0 / 3.5) | 2.69 | 2.55 | 2.96 |
+| D | Land price (x0.2 / x5) | 2.69 | 2.64 | 2.91 |
+| D | Electrical service cost ($0 / $1,500 per kWe) | 2.69 | 2.78 | 2.56 |
+| D | Condenser conductance (3 / 8 W/m2K) | 2.69 | 2.73 | 2.64 |
+| E | FOAK costs (NOAK / FOAK) | 1.52 | 1.52 | 2.03 |
+| E | Demand charge (none / x2, e.g. 12-month ratchet) | 1.52 | 1.70 | 1.40 |
+| E | Aluminium price (world $2.85 / US $5.3 x1.2) | 1.52 | 1.34 | 1.60 |
+| E | Finished/raw index (2.0 / 3.5) | 1.52 | 1.44 | 1.69 |
+| E | Electricity price (x0.67 / x1.5) | 1.52 | 1.62 | 1.40 |
+| E | Electrical service cost ($0 / $1,500 per kWe) | 1.52 | 1.61 | 1.43 |
+| E | BAU plant $/kW (x0.6 / x1.5) | 1.52 | 1.61 | 1.44 |
+| E | Discount rate (6% / 10%) | 1.52 | 1.44 | 1.61 |
+| E | Pit cost (x0.7 / x1.5) | 1.52 | 1.46 | 1.62 |
+| E | Land price (x0.2 / x5) | 1.52 | 1.52 | 1.57 |
+| E | Condenser conductance (3 / 8 W/m2K) | 1.52 | 1.53 | 1.52 |
+| F | BAU plant $/kW (x0.6 / x1.5) | 1.01 | 1.05 | 0.98 |
+| F | Pit cost (x0.7 / x1.5) | 1.01 | 0.98 | 1.04 |
+| F | Land price (x0.2 / x5) | 1.01 | 1.00 | 1.06 |
+| F | FOAK costs (NOAK / FOAK) | 1.01 | 1.01 | 1.05 |
+| F | Discount rate (6% / 10%) | 1.01 | 1.01 | 1.02 |
+| F | Electricity price (x0.67 / x1.5) | 1.01 | 1.02 | 1.00 |
+| F | Aluminium price (world $2.85 / US $5.3 x1.2) | 1.01 | 1.01 | 1.02 |
+| F | Finished/raw index (2.0 / 3.5) | 1.01 | 1.01 | 1.02 |
+| F | Demand charge (none / x2, e.g. 12-month ratchet) | 1.01 | 1.02 | 1.01 |
+| F | Water + sewer price (x0.5 / x2) | 1.01 | 1.02 | 1.01 |
+| F | Electrical service cost ($0 / $1,500 per kWe) | 1.01 | 1.02 | 1.01 |
+| F | Air-source heat pump $/kW (x0.6 / x1.5) | 1.01 | 1.01 | 1.01 |
+| F | Condenser conductance (3 / 8 W/m2K) | 1.01 | 1.01 | 1.01 |
+| F | Gas price (x0.67 / x1.5) | 1.01 | 1.01 | 1.01 |
+| F | Pit heat pump $/kW (x0.6 / x1.5) | 1.01 | 1.01 | 1.01 |
 
 ## Case notes
 
-- **A. AI data center, 100 MW IT (Fargo / Ellendale, ND).** Trim above what dry coolers can do at 32 degC supply / 42 degC return, 8 K approach. Electricity 7.5 c/kWh (ND industrial 7.25 c, EIA 2024). Air-cooled trim chillers (no water); a water-cooled tower variant is a sensitivity. Demand charge: Xcel Energy ND General Time of Day (D17) on-peak demand, $15.38 Jun-Sep / $11.03 Oct-May, less the $2.10 transmission-voltage discount (NDPSC PU-24-376 tariff sheets). Median freezing degree-days 1315 degC-days; median-year cooling 22,022 MWh.
-- **B. Hospital, 3.5 MW cooling + 1.9 MW heating (Minneapolis, MN), gas-heated BAU.** Cooling: water-cooled chiller plant with cooling towers, 3 x 50%, ~$1,500/ton, COP 4.7. Heating: gas boilers at 82%, gas $7.00/Mcf (MN commercial $6.44/Mcf, Nov 2025, EIA). Electricity 12.5 c/kWh (MN commercial 12.15 c). Demand charge: Xcel Energy MN General Time of Day demand, $19.86 summer / $15.27 winter (2026 rates proposed in the MN electric rate case). Median freezing degree-days 820 degC-days; median-year cooling 6,114 MWh. Heating: 300,000 ft2 hospital (about 300 ft2 per ton of cooling) using 80 kBtu/ft2-yr of delivered space heat, reheat and hot water (DOE reference hospitals: 52-108), 7,000 MWh/yr: a 25% year-round floor plus space heat below 15 degC, peaking at 1.9 MW at -26 degC. Steam for sterilisers and humidifiers stays on boilers in every option and is left out. Boilers stay in every option as backup, so their capital cost cancels.
-- **C. Salmon processor, 1.5 MWth (Naknek, Bristol Bay, AK).** Ammonia refrigeration with evaporative condensers, COP 3. Electricity 45 c/kWh (diesel self-generation; Naknek fuel $6.75/gal). Ice alone chills to about +1 degC, not the -1 degC of refrigerated seawater. Demand charge: Nushagak Cooperative (Dillingham) Large Commercial Seasonal rate, $12.00/kW; Naknek Electric's tariff is not published online. A self-generating plant pays none (generators are in the electrical service cost). Median freezing degree-days 1322 degC-days; median-year cooling 993 MWh.
-- **D. Year-round process cooling, 1 MWth at 5 degC (Fargo, ND).** BAU: air-cooled chiller plus a dry-cooler economiser that cools for free below -3 degC (no water). Demand charge: Xcel Energy ND General Service (D16) at secondary voltage, $15.38 Jun-Sep / $11.03 Oct-May (NDPSC PU-24-376 tariff sheets). Median freezing degree-days 1315 degC-days; median-year cooling 8,760 MWh.
-- **E. Air-cooled data center, 100 MW IT (Fargo / Ellendale, ND).** Chilled water 18 degC supply / 26 degC return to air handlers, 8 K dry-cooler approach; otherwise as A. Demand charge: Xcel Energy ND General Time of Day (D17) on-peak demand, $15.38 Jun-Sep / $11.03 Oct-May, less the $2.10 transmission-voltage discount (NDPSC PU-24-376 tariff sheets). Median freezing degree-days 1315 degC-days; median-year cooling 275,464 MWh.
-- **F. Hospital, 3.5 MW cooling + 1.9 MW heating (Minneapolis, MN), electrified BAU.** Cooling: water-cooled chiller plant with cooling towers, 3 x 50%, ~$1,500/ton, COP 4.7. Heating: air-to-water heat pumps, $600/kW, COP about 1.6 at -26 degC, 2.7 at 10 degC (55 degC supply); boilers kept as backup only. Electricity 12.5 c/kWh (MN commercial 12.15 c). Demand charge: Xcel Energy MN General Time of Day demand, $19.86 summer / $15.27 winter (2026 rates proposed in the MN electric rate case). Median freezing degree-days 820 degC-days; median-year cooling 6,114 MWh. Heating: 300,000 ft2 hospital (about 300 ft2 per ton of cooling) using 80 kBtu/ft2-yr of delivered space heat, reheat and hot water (DOE reference hospitals: 52-108), 7,000 MWh/yr: a 25% year-round floor plus space heat below 15 degC, peaking at 1.9 MW at -26 degC. Steam for sterilisers and humidifiers stays on boilers in every option and is left out. Boilers stay in every option as backup, so their capital cost cancels.
+- **A. AI data center, 100 MW IT (Fargo / Ellendale, ND).** Trim above what dry coolers can do at 32 degC supply / 42 degC return, 8 K approach. Electricity 7.5 c/kWh (ND industrial 7.25 c, EIA 2024). Air-cooled trim chillers (no water); a water-cooled tower variant is a sensitivity. Demand charge: Xcel Energy ND General Time of Day (D17) on-peak demand, $15.38 Jun-Sep / $11.03 Oct-May, less the $2.10 transmission-voltage discount (NDPSC PU-24-376 tariff sheets). Median freezing degree-days 1315 degC-days; median-year cooling 22,022 MWh. Land: $50,000/acre: what farmland near a planned data center can fetch (Farm Progress, Jun 2026: tracts that would sell for $10,000 an acre bring $50,000 or more to host a data center). For scale, ND cropland averages $2,800/acre (USDA NASS, Jul 2026), Cass County farmland sold for $9,200/acre in Sep 2026, and a serviced 6.8-acre industrial lot near Fargo is listed at $1.7M (~$250,000/acre, CBRE). The x0.2 / x5 sensitivity spans those.
+- **B. Hospital, 3.5 MW cooling + 1.9 MW heating (Minneapolis, MN), gas-heated BAU.** Cooling: water-cooled chiller plant with cooling towers, 3 x 50%, ~$1,500/ton, COP 4.7. Heating: gas boilers at 82%, gas $7.00/Mcf (MN commercial $6.44/Mcf, Nov 2025, EIA). Electricity 12.5 c/kWh (MN commercial 12.15 c). Demand charge: Xcel Energy MN General Time of Day demand, $19.86 summer / $15.27 winter (2026 rates proposed in the MN electric rate case). Median freezing degree-days 820 degC-days; median-year cooling 6,114 MWh. Heating: 300,000 ft2 hospital (about 300 ft2 per ton of cooling) using 80 kBtu/ft2-yr of delivered space heat, reheat and hot water (DOE reference hospitals: 52-108), 7,000 MWh/yr: a 25% year-round floor plus space heat below 15 degC, peaking at 1.9 MW at -26 degC. Steam for sterilisers and humidifiers stays on boilers in every option and is left out. Boilers stay in every option as backup, so their capital cost cancels. Land: $117,000/acre: industrial land on the I-94 corridor outside the Twin Cities, listed at under $117,000 an acre (Crexi, 2026). A hospital campus in the city would pay more.
+- **C. Salmon processor, 1.5 MWth (Naknek, Bristol Bay, AK).** Ammonia refrigeration with evaporative condensers, COP 3. Electricity 45 c/kWh (diesel self-generation; Naknek fuel $6.75/gal). Ice alone chills to about +1 degC, not the -1 degC of refrigerated seawater. Demand charge: Nushagak Cooperative (Dillingham) Large Commercial Seasonal rate, $12.00/kW; Naknek Electric's tariff is not published online. A self-generating plant pays none (generators are in the electrical service cost). Median freezing degree-days 1322 degC-days; median-year cooling 993 MWh. Land: $20,000/acre for waterfront industrial land in Naknek (assumption; no published sales). The pit is about 0.2 ha, so the charge is small at any plausible price.
+- **D. Year-round process cooling, 1 MWth at 5 degC (Fargo, ND).** BAU: air-cooled chiller plus a dry-cooler economiser that cools for free below -3 degC (no water). Demand charge: Xcel Energy ND General Service (D16) at secondary voltage, $15.38 Jun-Sep / $11.03 Oct-May (NDPSC PU-24-376 tariff sheets). Median freezing degree-days 1315 degC-days; median-year cooling 8,760 MWh. Land: $50,000/acre: what farmland near a planned data center can fetch (Farm Progress, Jun 2026: tracts that would sell for $10,000 an acre bring $50,000 or more to host a data center). For scale, ND cropland averages $2,800/acre (USDA NASS, Jul 2026), Cass County farmland sold for $9,200/acre in Sep 2026, and a serviced 6.8-acre industrial lot near Fargo is listed at $1.7M (~$250,000/acre, CBRE). The x0.2 / x5 sensitivity spans those.
+- **E. Air-cooled data center, 100 MW IT (Fargo / Ellendale, ND).** Chilled water 18 degC supply / 26 degC return to air handlers, 8 K dry-cooler approach; otherwise as A. Demand charge: Xcel Energy ND General Time of Day (D17) on-peak demand, $15.38 Jun-Sep / $11.03 Oct-May, less the $2.10 transmission-voltage discount (NDPSC PU-24-376 tariff sheets). Median freezing degree-days 1315 degC-days; median-year cooling 275,464 MWh. Land: $50,000/acre: what farmland near a planned data center can fetch (Farm Progress, Jun 2026: tracts that would sell for $10,000 an acre bring $50,000 or more to host a data center). For scale, ND cropland averages $2,800/acre (USDA NASS, Jul 2026), Cass County farmland sold for $9,200/acre in Sep 2026, and a serviced 6.8-acre industrial lot near Fargo is listed at $1.7M (~$250,000/acre, CBRE). The x0.2 / x5 sensitivity spans those.
+- **F. Hospital, 3.5 MW cooling + 1.9 MW heating (Minneapolis, MN), electrified BAU.** Cooling: water-cooled chiller plant with cooling towers, 3 x 50%, ~$1,500/ton, COP 4.7. Heating: air-to-water heat pumps, $600/kW, COP about 1.6 at -26 degC, 2.7 at 10 degC (55 degC supply); boilers kept as backup only. Electricity 12.5 c/kWh (MN commercial 12.15 c). Demand charge: Xcel Energy MN General Time of Day demand, $19.86 summer / $15.27 winter (2026 rates proposed in the MN electric rate case). Median freezing degree-days 820 degC-days; median-year cooling 6,114 MWh. Heating: 300,000 ft2 hospital (about 300 ft2 per ton of cooling) using 80 kBtu/ft2-yr of delivered space heat, reheat and hot water (DOE reference hospitals: 52-108), 7,000 MWh/yr: a 25% year-round floor plus space heat below 15 degC, peaking at 1.9 MW at -26 degC. Steam for sterilisers and humidifiers stays on boilers in every option and is left out. Boilers stay in every option as backup, so their capital cost cancels. Land: $117,000/acre: industrial land on the I-94 corridor outside the Twin Cities, listed at under $117,000 an acre (Crexi, 2026). A hospital campus in the city would pay more.
 
 Water: A: Fargo water $5.05 per 1,000 gal above 2 million gal/month, sewer $2.55 per 1,000 gal billed on all water used (fargond.gov). Used only in the tower sensitivity. B: Minneapolis water $3.82 per 100 ft3 plus 9.025% water tax, sewer $5.63 per 100 ft3; commercial sewer is billed on actual water use (minneapolismn.gov). C: Self-supplied well water with treatment, $1.00/m3 (assumption); no municipal sewer. E: Fargo water $5.05 per 1,000 gal above 2 million gal/month, sewer $2.55 per 1,000 gal billed on all water used (fargond.gov). Used only in the tower sensitivity. F: Minneapolis water $3.82 per 100 ft3 plus 9.025% water tax, sewer $5.63 per 100 ft3; commercial sewer is billed on actual water use (minneapolismn.gov). Tower makeup = evaporation (1.6 m3 per MWh of heat rejected, ~1.8 gal per ton-hour) + blowdown at 4 cycles of concentration, plus $0.15/m3 treatment chemicals.
+
+Land: the pit takes its tube field plus 2:1 sloped walls and a 10 m strip all round. The land is bought a year before first cooling and keeps its value, so it costs the discount rate on its price each year. The BAU chiller yard is small and is not charged.
 
 Demand charges bill the chiller's (and discharge pumps') highest draw in each month, assuming it adds fully to the site's monthly peak. Ratchets, interim surcharges and coincident-peak tariffs are not modelled; the x2 sensitivity brackets them.

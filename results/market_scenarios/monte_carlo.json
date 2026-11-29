@@ -1,0 +1,14 @@
+{
+ "permafrost": {
+  "p10": 35883158.53091031,
+  "p50": 68432678.27238809,
+  "p90": 133482339.23284502,
+  "source": "tea/thermosyphon_platform.py, glacier grants removed"
+ },
+ "space": {
+  "p10": 0.0,
+  "p50": 344951034.13520205,
+  "p90": 1060448214.2062372,
+  "source": "In-Space-Cooling-and-Manufacturing tea/space_radiators.py, both spin rates pooled"
+ }
+}

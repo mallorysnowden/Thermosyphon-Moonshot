@@ -7,6 +7,7 @@ Techno-economic analyses (TEAs) of moonshot candidates, built on one shared fram
 ```bash
 python scripts/run_tea.py thermosyphon_platform     # -> results/thermosyphon_platform/summary.md
 python scripts/run_cold_bank_cooling.py             # -> results/cold_bank_cooling/summary.md
+python scripts/market_scenarios.py                  # -> results/market_scenarios/summary.md + revenue pies
 python -m pytest
 ```
 
@@ -22,6 +23,8 @@ Python 3.11+. Matplotlib is optional (charts).
 | `tea/thermosyphon_platform.py` | Platform model (v2). |
 | `tea/framework/` | Learning curves, standard result, tornado, Monte Carlo, break-even, report. |
 | `tea/cold_bank_cooling.py` | Cold bank vs BAU cooling for one data center (feeds the platform's cold-bank inputs). |
+| `inputs/market_scenarios.toml` | Bear / median / bull assumptions for every application's yearly revenue. |
+| `scripts/market_scenarios.py` | Revenue scenarios and the three revenue pies (cold storage from `icebank_tea`, permafrost and space from their Monte Carlo runs). |
 | `results/` | Committed outputs of the base cases. |
 
 ## geowell_tea: thermosiphons vs coaxial exchangers in spent oil & gas wells

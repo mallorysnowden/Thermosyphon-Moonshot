@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 
 from .cases import CASES, Case, awhp_cop, day_of_year, month_of_doy, on_peak
-from .costs import AL_WORLD, CostInputs, crf, pit_usd_per_m3, unit_bom, with_foak
+from .costs import AL_WORLD, CostInputs, crf, land_ha, pit_usd_per_m3, unit_bom, with_foak
 from .store import KWH_PER_M3_ICE, Design, ElecInputs, Physics, simulate
 from .weather import CLIMATES, chained_years, freezing_degree_days
 
@@ -190,6 +190,8 @@ def evaluate(case: Case, designs, n_units, sim, ci: CostInputs, b: dict):
     M = len(n_units)
     a_ice = crf(ci.rate, ci.life_icebank) * (1 + ci.rate) ** ci.construction_lag_years
     a_mech = crf(ci.rate, ci.life_mech)
+    a_land = ci.rate * (1 + ci.rate) ** ci.construction_lag_years   # land keeps its value: pay only the capital tied up
+    land_price = case.land_usd_ha * ci.land_mult
     cold = b["cold_mwh"]
     service = b["service_mwh"]
     heat_kw = case.heat_peak_w / 1e3
@@ -214,6 +216,8 @@ def evaluate(case: Case, designs, n_units, sim, ci: CostInputs, b: dict):
             capex_pit = pit_m3 * pit_usd_per_m3(pit_m3, ci)
             capex_dis = peak_kw * ci.discharge_usd_kw * 1.2
             ice_capex = capex_units + capex_pit + capex_dis
+            land = land_ha(n * d.pitch_m**2, d.depth_m, ci)
+            land_usd = land * land_price
             unmet_y = sim.unmet_mwh[:, k]
             if case.heating:
                 boiler_mwh = float(np.median(sim.boiler_heat_mwh[:, k]))
@@ -246,12 +250,13 @@ def evaluate(case: Case, designs, n_units, sim, ci: CostInputs, b: dict):
                              dry_cooler=dc_capex * a_mech, backup_plant=(mech + coil) * a_mech,
                              heat_pump=hp_capex * a_mech, heat_plant=aw_capex * a_mech,
                              elec_service=svc * a_mech, energy=float(energy[key][k]), demand=float(demand[key][k]),
-                             heat_fuel=fuel, water=backup_mwh * w_rej,
+                             heat_fuel=fuel, water=backup_mwh * w_rej, land=land_usd * a_land,
                              om=ice_capex * ci.icebank_om_frac
                              + (mech + coil + dc_capex + hp_capex + aw_capex) * ci.mech_om_frac)
                 total = sum(parts.values())
                 rows.append(dict(case=case.key, backup=key, design=asdict(d), n_units=int(round(n)),
                                  unit_usd=bom["unit_usd"], pit_m3=pit_m3, pit_ha=n * d.pitch_m**2 / 1e4,
+                                 land_ha=land, land_usd=land_usd,
                                  ice_capex=ice_capex, backup_capex=mech + coil + svc, parts=parts, total=total,
                                  lcoc=total / max(service, 1e-9), ratio=total / b["total"], worst_unmet_frac=worst,
                                  hp_heat_mwh=hp_mwh, boiler_heat_mwh=boiler_mwh,
@@ -343,6 +348,7 @@ def sensitivities(case, backup, b_fn, rows_fn, ci, base_row, base_bau):
     cost_only("Finished/raw index (2.0 / 3.5)", replace(ci, index=2.0), replace(ci, index=3.5))
     cost_only("Aluminium price (world $2.85 / US $5.3 x1.2)", replace(ci, al_price=AL_WORLD), replace(ci, al_price=ci.al_price * 1.2))
     cost_only("Pit cost (x0.7 / x1.5)", replace(ci, pit_mult=0.7), replace(ci, pit_mult=1.5))
+    cost_only("Land price (x0.2 / x5)", replace(ci, land_mult=0.2), replace(ci, land_mult=5.0))
     cost_only("Discount rate (6% / 10%)", replace(ci, rate=0.06), replace(ci, rate=0.10))
     cost_only("Electricity price (x0.67 / x1.5)", ci, ci, replace(case, elec_usd_kwh=case.elec_usd_kwh * 0.67),
               replace(case, elec_usd_kwh=case.elec_usd_kwh * 1.5))
@@ -561,13 +567,13 @@ def write_results_md(results, ci, years):
             continue
         fd = res["fill"] or {}
         L.append(f"| {res['case'].key} | {r['n_units']:,} | ${r['unit_usd']:.0f} | {r['kwh_ice_per_unit']:.0f} kWh | "
-                 f"{fmt_design(r['design'])} | {r['pit_m3']:,.0f} m3 ({r['pit_ha']:.2f} ha) | "
+                 f"{fmt_design(r['design'])} | {r['pit_m3']:,.0f} m3 ({r['pit_ha']:.2f} ha; {r['land_ha']:.1f} ha of land) | "
                  f"{100 * r['worst_unmet_frac']:.2f}% | {fd.get('half', '-')} / {fd.get('ninety', '-')} |")
     L.append("\n## Where the money goes ($ per MWh of cold; hospital cases B and F: per MWh of heat + cold)\n")
     L.append("Ice-bank options:\n")
-    L.append("| Case | Config | Thermosiphons | Pit | Pumps + HX | Dry cooler | Backup chiller | Heat pumps | "
+    L.append("| Case | Config | Thermosiphons | Pit | Land | Pumps + HX | Dry cooler | Backup chiller | Heat pumps | "
              "Electrical service | Energy | Demand charges | Gas | Water | O&M | Total |")
-    L.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+    L.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
     for res in results:
         cold = res["bau"]["service_mwh"]
         for key in BACKUPS:
@@ -577,7 +583,7 @@ def write_results_md(results, ci, years):
             p = r["parts"]
             p = dict(p, heat_pumps=p["heat_pump"] + p["heat_plant"])
             L.append(f"| {res['case'].key} | {BACKUP_LABEL[key]} | " + " | ".join(
-                f"{p[k] / cold:.0f}" for k in ("thermosiphons", "pit", "discharge", "dry_cooler", "backup_plant",
+                f"{p[k] / cold:.0f}" for k in ("thermosiphons", "pit", "land", "discharge", "dry_cooler", "backup_plant",
                                                "heat_pumps", "elec_service",
                                                "energy", "demand", "heat_fuel", "water", "om")) + f" | {r['lcoc']:.0f} |")
     L.append("\nConventional (BAU):\n")
@@ -602,10 +608,14 @@ def write_results_md(results, ci, years):
         L.append(f"- **{c.key}. {c.title}.** {c.notes} Demand charge: {c.demand_note} "
                  f"Median freezing degree-days {res['fdd']:.0f} degC-days; "
                  f"median-year cooling {res['bau']['cold_mwh']:,.0f} MWh."
-                 + (f" Heating: {c.heat_note}" if c.heating else ""))
+                 + (f" Heating: {c.heat_note}" if c.heating else "")
+                 + (f" Land: {c.land_note}" if c.land_note else ""))
     L.append("\nWater: " + " ".join(f"{c.key}: {c.water_note}" for c in (r["case"] for r in results) if c.water_note)
              + " Tower makeup = evaporation (1.6 m3 per MWh of heat rejected, ~1.8 gal per ton-hour) + blowdown at "
              "4 cycles of concentration, plus $0.15/m3 treatment chemicals.")
+    L.append("\nLand: the pit takes its tube field plus 2:1 sloped walls and a 10 m strip all round. The land is "
+             "bought a year before first cooling and keeps its value, so it costs the discount rate on its price each "
+             "year. The BAU chiller yard is small and is not charged.")
     L.append("\nDemand charges bill the chiller's (and discharge pumps') highest draw in each month, assuming it adds "
              "fully to the site's monthly peak. Ratchets, interim surcharges and coincident-peak tariffs are not "
              "modelled; the x2 sensitivity brackets them.")

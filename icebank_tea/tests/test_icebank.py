@@ -4,7 +4,7 @@ import math
 import numpy as np
 import pytest
 
-from icebank_tea.costs import CostInputs, crf, unit_bom, wall_m
+from icebank_tea.costs import CostInputs, crf, land_ha, unit_bom, wall_m
 from icebank_tea.store import KWH_PER_M3_ICE, K_ICE, L_F, RHO_ICE, Design, Physics, simulate
 
 
@@ -207,3 +207,26 @@ def test_gas_heating_cost_by_hand():
     assert b["heat_mwh"] == pytest.approx(np.median(heat))
     assert b["parts"]["heat_fuel"] == pytest.approx(b["heat_mwh"] / 0.82 * 7.0 / (1.037 * 0.29307))
     assert b["lcoc"] == pytest.approx(b["total"] / (b["cold_mwh"] + b["heat_mwh"]))
+
+
+def test_land_footprint_and_charge_by_hand():
+    # 4 ha tube field (200 m square), 10 m deep: walls add 2 x 20 m, the strip 2 x 10 m -> 260 m square = 6.76 ha
+    c = CostInputs()
+    assert land_ha(40_000.0, 10.0, c) == pytest.approx(6.76)
+    from dataclasses import replace
+    from icebank_tea.cases import CASES
+    from icebank_tea.run import evaluate
+    # one design, one unit count; a stub simulation is enough to read the land line of the cost
+    case = replace(CASES["D"], land_usd_ha=100_000.0)
+    d = Design(2.0, 9.0, 10.0)
+    n = 10_000                                  # 10,000 x 4 m2 = 4 ha field
+    Y, K = 2, 1
+    z = np.zeros((Y, K)); z12 = np.zeros((Y, 12, K))
+    el = {k: dict(kwh_on=z, kwh_off=z, pk_on=z12, pk_off=z12) for k in ("full", "partial", "none")}
+    sim = type("S", (), dict(elec=el, unmet_mwh=z, backup_partial_mwh=z, unmet_partial_mwh=z, frozen_mwh=z + 1,
+                              dc_mwh=z, boiler_heat_mwh=z, hp_heat_mwh=z, losses_mwh=z, charge_mwh=z))()
+    b = dict(cold_mwh=1.0, service_mwh=1.0, rej_per_mwh=0.0, total=1.0, peak_kwe=0.0, heat_mwh=0.0)
+    rows = evaluate(case, [d], [n], sim, CostInputs(), b)
+    r = rows[0]
+    assert r["land_ha"] == pytest.approx(6.76)
+    assert r["parts"]["land"] == pytest.approx(6.76 * 100_000 * 0.08 * 1.08)

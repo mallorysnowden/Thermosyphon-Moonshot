@@ -51,4 +51,8 @@
   main pit trajectory for every configuration, including the off-peak-charging one.
 - **The heat-pump reserve uses the average heating profile** (no weather forecast), and thermosiphons are either
   fully on or valved off.
-
+- **Land is a simple charge.** The pit's land is priced at one $/acre per case and charged at the discount rate
+  (no property tax, no appreciation, full resale value at the end). It ignores whether the site already has spare
+  land: many data-center campuses buy far more acreage than the halls use, which would make the pit's land close to
+  free, while a hemmed-in urban hospital may have no room at all. The conventional plant's own footprint (chiller
+  yard, dry coolers) is not charged, and the ice bank's dry cooler is assumed to fit on the pit berm.

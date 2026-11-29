@@ -58,13 +58,13 @@ Start with [`RESULTS.md`](RESULTS.md), the charts in [`outputs/figures/`](output
    much of the ice). From October to April a valve on the thermosiphons closes once the pit's spare ice room is
    down to what the heat pump will need until May, so free freezing doesn't shut the heat pump out. Costs per
    MWh in these cases are per MWh of heat plus cold.
-   *Result:* against gas (B) the best "ice bank" is the smallest pit in the grid with a full chiller (1.01x BAU),
+   *Result:* against gas (B) the best "ice bank" is the smallest pit in the grid with a full chiller (1.03x BAU),
    i.e. don't build one: at 12.5 c/kWh and $7/Mcf, heat from a COP-2.6 heat pump costs more than heat from gas
    ($46 vs $28 per MWh), so the free ice doesn't pay for the pit. The heat-pump options need gas at roughly
-   $19/Mcf to break even. Against the electrified plant (F) the best option breaks even (0.99x): a pit heat pump
-   sized for the whole 1.9 MW heating peak, a 61,000 m3 pit (0.4 ha, 15 m deep) with 1,018 thermosiphons at 2 m
-   spacing, and a 30% backup chiller. It replaces the air-source heat pumps and most of the chiller; the pit
-   cost (x0.7 gives 0.88x) and demand charges (x2 gives 0.93x) decide whether it wins.
+   $19/Mcf to break even. Against the electrified plant (F) the pit heat pump option (sized for the whole 1.9 MW
+   heating peak, a 61,000 m3 pit, 0.4 ha, 15 m deep, with 1,018 thermosiphons at 2 m spacing, and a 30% backup
+   chiller) comes to 1.03x once the land is paid for at Twin Cities industrial prices (0.99x without land), so the
+   best option is again not to build. Pit cost (x0.7 gives 0.98x) and land price decide whether it wins.
 
 ## Files
 
