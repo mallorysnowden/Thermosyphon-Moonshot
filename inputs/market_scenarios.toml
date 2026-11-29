@@ -1,0 +1,57 @@
+# Bear / median / bull yearly revenue for each Project Siphon application at full scale (~2041).
+# Read by scripts/market_scenarios.py. Revenue is Project Siphon's own sales: thermosiphon hardware and
+# installation (plus the whole ice pit for cold storage, and the radiator subsystem for space).
+# Lists are [bear, median, bull].
+
+[meta]
+title = "Project Siphon market scenarios"
+year = 2041
+big_enough_usd_yr = 1.0e9          # the $1B/yr line drawn on the pies (inputs/conventions.toml)
+margin = 0.25                      # NOAK cost + 25% overhead and margin, as in the factory model
+
+[cold_storage]
+# Liquid-cooled AI data centers in cold climates, North Dakota (Fargo) TEA case A, ice only (no chiller).
+# Project Siphon builds and sells the whole ice pit: thermosiphons, pit, discharge pumps and heat exchangers.
+# Land is the customer's, so it is a cost in the comparison with chillers but not part of the sale.
+climate = "fargo"
+it_mw = 100.0                      # size of the TEA case; the sale scales with IT load
+gw_per_year = [2.0, 3.0, 5.0]      # cold-climate data center capacity built each year
+adoption = [0.10, 0.20, 0.40]      # share of those that buy an ice pit
+# Facility-water supply temperature mix (degC -> share of sites). Sites at 40 degC or warmer do not buy:
+# the ice bank still beats chillers there, but spraying water on the dry coolers for the few hot hours is far
+# cheaper than either, so the pit is not the competitor that matters.
+coolant_mix = [
+  { "40" = 1.0 },
+  { "32" = 0.25, "36" = 0.25, "40" = 0.50 },
+  { "32" = 0.75, "40" = 0.25 },
+]
+no_sale_at_or_above_c = 40.0
+sweep_supply_c = [32.0, 34.0, 36.0, 38.0, 40.0]
+
+[wells]
+# Thermosiphons in idle oil and gas wells (geowell_tea). Bear: never beats propane. Median: ~20 wells a year
+# where fuel is expensive. Bull: all four cost levers land, ~250 wells a year.
+wells_per_year = [0, 20, 250]
+usd_per_well = 0.53e6              # thermosiphon string + install per 3 km well at NOAK + margin (geowell_tea Case B)
+
+[glacier]
+# Bear: grants only (~1 research unit a year). Median: ~50 pilot and demo units a year.
+# Bull: a funded Thwaites array on the backup schedule, ~1,460 units a year, hardware and installation only.
+units_per_year = [1, 50, 1460]
+usd_per_unit = 0.204e6
+
+[permafrost]
+# P10 / P50 / P90 of the platform model's Monte Carlo (tea/thermosyphon_platform.py), last model year,
+# glacier grants removed (the glacier is its own application here).
+project = "thermosyphon_platform"
+inputs = ["thermosyphon_platform.toml"]
+drop_streams = ["glacier_grants"]
+draws = 2000
+
+[space]
+# P10 / P50 / P90 of the In-Space-Cooling-and-Manufacturing space_radiators Monte Carlo, both spin designs
+# pooled, last model year. That model lives in another repo: pass --space-repo to rerun it; otherwise the
+# values recorded in results/market_scenarios/monte_carlo.json are used.
+project = "space_radiators"
+inputs = ["space_radiators.toml", "space_radiators_lowspin.toml"]
+draws = 1000
